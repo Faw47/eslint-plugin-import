@@ -7,6 +7,9 @@ Default Node-style module resolution plugin for [`eslint-plugin-import`](https:/
 Published separately to allow pegging to a specific version in case of breaking
 changes.
 
+For relative ES module imports such as `import './file.js?raw#part'`, the resolver
+looks up `./file.js` on disk. CommonJS `require()` treats the suffix literally.
+
 Config is passed directly through to [`resolve`](https://www.npmjs.com/package/resolve#resolve-sync-id-opts) as options:
 
 ```yaml

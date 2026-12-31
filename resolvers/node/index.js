@@ -62,7 +62,10 @@ exports.resolve = function (source, file, config) {
 
   try {
     const cachedFilter = function (pkg, pkgFileOrDir, maybeDir) { return packageFilter(pkg, maybeDir || pkgFileOrDir, config); };
-    resolvedPath = resolve(source, opts(file, config, cachedFilter));
+    const request = config && config.moduleSystem === 'import' && /^\.\.?\//.test(source)
+      ? source.split(/[?#]/, 1)[0]
+      : source;
+    resolvedPath = resolve(request, opts(file, config, cachedFilter));
     log('Resolved to:', resolvedPath);
     return { found: true, path: resolvedPath };
   } catch (err) {

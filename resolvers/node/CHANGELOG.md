@@ -4,6 +4,7 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 This change log adheres to standards from [Keep a CHANGELOG](https://keepachangelog.com).
 
 ## Unreleased
+ - [Fix] ignore queries and fragments when resolving relative ES module imports ([#1739](https://github.com/import-js/eslint-plugin-import/issues/1739))
 
 ## v0.4.0 - 2026-05-15
  - [breaking] by default, support the `exports` field
