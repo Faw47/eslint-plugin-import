@@ -30,6 +30,15 @@ as at least `n-1` of them are clearly mistakes, but it is not clear which one
 (if any) is intended. Could be the result of copy/paste, code duplication with
 intent to rename, etc.
 
+When two star exports provide the same name, explicitly re-export that name
+from one module to resolve the conflict.
+
+```js
+export * from './a'
+export * from './b'
+export { api } from './b'
+```
+
 ## Further Reading
 
  - Lee Byron's [ES7] export proposal

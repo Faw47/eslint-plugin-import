@@ -213,6 +213,16 @@ module.exports = {
 
             if (nodes.size <= 1) { continue; }
 
+            // An explicit re-export takes precedence over star exports of the same name.
+            const explicit = Array.from(nodes).filter((node) => node.type !== 'ExportAllDeclaration');
+            if (
+              explicit.length === 1
+              && explicit[0].parent.type === 'ExportSpecifier'
+              && explicit[0].parent.parent.source
+              && explicit[0].parent.exportKind !== 'type'
+              && explicit[0].parent.parent.exportKind !== 'type'
+            ) { continue; }
+
             if (isTypescriptNamespaceMerging(nodes)) { continue; }
 
             for (const node of nodes) {

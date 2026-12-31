@@ -46,6 +46,22 @@ ruleTester.run('export', rule, {
       },
     })) || [],
 
+    // #703: an explicit re-export disambiguates star exports in either order.
+    test({
+      code: `
+        export * from './named-export-collision/a';
+        export * from './named-export-collision/b';
+        export { FOO } from './named-export-collision/b';
+      `,
+    }),
+    test({
+      code: `
+        export { FOO } from './named-export-collision/a';
+        export * from './named-export-collision/a';
+        export * from './named-export-collision/b';
+      `,
+    }),
+
     // #2289 (closed by #3250): `export * from` of a barrel that uses `export * as`
     // must not flag same-named exports in unrelated sibling chains as duplicates.
     testVersion('>= 6', () => ({
@@ -90,6 +106,18 @@ ruleTester.run('export', rule, {
   ),
 
   invalid: [].concat(
+    test({
+      code: `
+        export * from './named-export-collision/a';
+        export * from './named-export-collision/b';
+        export { FOO as BAR } from './named-export-collision/b';
+      `,
+      errors: [
+        "Multiple exports of name 'FOO'.",
+        "Multiple exports of name 'FOO'.",
+      ],
+    }),
+
     // multiple defaults
     // test({
     //   code: 'export default foo; export default bar',
