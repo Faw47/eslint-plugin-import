@@ -5,7 +5,8 @@ import readPkgUp from 'eslint-module-utils/readPkgUp';
 
 export function getFilePackagePath(filePath) {
   const fp = pkgUp({ cwd: filePath });
-  return dirname(fp);
+  // Files outside a package still need a base for classifying imports.
+  return dirname(fp || filePath);
 }
 
 export function getContextPackagePath(context) {

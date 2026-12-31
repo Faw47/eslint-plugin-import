@@ -14,6 +14,7 @@ This change log adheres to standards from [Keep a CHANGELOG](https://keepachange
 - export a top-level `meta` object, matching the declared types, and strengthen the type tests ([#3169], thanks [@ljharb])
 
 ### Fixed
+- Avoid crashing when classifying imports in files without a parent `package.json` ([#2096])
 - [`no-duplicates`]: fix `prefer-inline` autofix producing invalid syntax when an identifier named `from` is imported ([#3236], thanks [@DukeDeSouth] [@Quantaly])
 - [`no-duplicates`]: avoid false positives for TypeScript namespace and default type imports that cannot be merged ([#3195], thanks [@sjh9714] [@robyoder])
 - ExportMap: resolve export * as ns re-exports under modern parsers ([#3250], thanks [@rasmi] [@JounQin] [@butterybread])
@@ -1641,6 +1642,7 @@ for info on changes for earlier releases.
 [#2199]: https://github.com/import-js/eslint-plugin-import/issues/2199
 [#2161]: https://github.com/import-js/eslint-plugin-import/issues/2161
 [#2118]: https://github.com/import-js/eslint-plugin-import/issues/2118
+[#2096]: https://github.com/import-js/eslint-plugin-import/issues/2096
 [#2067]: https://github.com/import-js/eslint-plugin-import/issues/2067
 [#2063]: https://github.com/import-js/eslint-plugin-import/issues/2063
 [#2056]: https://github.com/import-js/eslint-plugin-import/issues/2056

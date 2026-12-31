@@ -271,6 +271,16 @@ describe('importType(name)', function () {
     expect(importType('@test-scope/some-module', foldersContext)).to.equal('external');
   });
 
+  it('classifies imports when no package.json exists above the linted file', function () {
+    const root = path.resolve(path.sep, 'project-without-package-json');
+    const context = {
+      getFilename() { return path.join(root, 'file.js'); },
+      settings: {},
+    };
+    expect(isExternalModule('foo', path.join(root, 'node_modules', 'foo', 'index.js'), context)).to.equal(true);
+    expect(isExternalModule('local', path.join(root, 'src', 'local.js'), context)).to.equal(false);
+  });
+
   it('`isExternalModule` works with windows directory separator', function () {
     const context = testContext();
     expect(isExternalModule('foo', 'E:\\path\\to\\node_modules\\foo', context)).to.equal(true);
